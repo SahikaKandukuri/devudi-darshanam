@@ -1,0 +1,46 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Devudi Darshanam</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#150e2b;color:#ffebbd;text-align:center;font:17px Georgia,serif}
+canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#world{position:relative;min-height:max(100svh,690px);overflow:hidden}
+header{position:absolute;inset:18px 4% auto;display:flex;justify-content:space-between}
+button,a,input,select{font:600 14px system-ui;color:#ffe6ab;background:#211536e8;text-decoration:none;border-radius:22px;border:1px solid #eeb26675;cursor:pointer;padding:11px 17px}
+button:hover,a:hover{filter:brightness(1.23);border-color:#ffda85}
+button:active{translate:0 2px}button:disabled{opacity:.6;cursor:wait}
+header button{font-size:12px}h1,h2,p{margin:0}h1{font-size:clamp(37px,5vw,74px);font-weight:400;letter-spacing:-.04em;text-shadow:0 3px 0 #9f4538,0 6px 20px #160531}
+#brand{position:absolute;top:8%;width:100%}small{color:#ffd588;letter-spacing:2px;font:bold 11px system-ui;text-transform:uppercase}
+main{position:absolute;bottom:3%;width:min(94%,570px);left:50%;transform:translateX(-50%)}
+.talk{background:linear-gradient(145deg,#311c44fa,#1a1230fa);box-shadow:0 10px 30px #0b061a70,inset 0 0 0 4px #221331,inset 0 0 0 5px #f9bb6440;border:1px solid #e8ac63;border-radius:20px;padding:16px;animation:show .35s ease-out}
+@keyframes show{from{opacity:0;translate:0 8px}}
+p{line-height:1.35;margin:8px 0 13px;overflow-wrap:anywhere}
+.gold{background:linear-gradient(#ffe298,#ffab47);color:#562316;border-color:#fff1b7;box-shadow:0 4px #ab4927,0 5px 24px #f794342a;padding:12px 26px;display:inline-block}
+nav{display:flex;justify-content:center;gap:6px;margin:12px 0}
+nav button{padding:9px 14px}button[aria-pressed=true]{background:#86334b;border-color:#ffcb7b}
+input,select{background:#fff2d8;color:#391d30;min-width:0;width:48%;font-size:16px;padding:10px}
+form button{margin-top:10px}input#other{width:98%;margin-top:6px}
+#receipt{color:#532439;background:#fff1cd;padding:22px;border:5px double #bf7d43;border-radius:10px;box-shadow:0 15px 50px #130628}
+#receipt small{color:#99482f}#receipt p{white-space:pre-line;line-height:1.55}
+#receipt button,#receipt a{display:inline-block;margin:4px;font-size:13px}
+@media(max-width:540px){nav button{font-size:12px;padding:10px}header{top:12px}#brand{top:10%}main{bottom:2%}p{font-size:16px}.talk{padding:13px}header button{padding:9px 12px}}
+.plan ol{margin:9px auto 13px;width:fit-content;text-align:left;line-height:1.65;padding-left:24px}
+.plan li::marker{color:#ffc36d;font-weight:bold}
+header{z-index:2;align-items:center;gap:5px}
+header button{padding:9px 13px;min-height:40px}
+#reset{margin-right:auto}
+#sound[aria-pressed=true],#music[aria-pressed=true]{border-color:#ffc86b;background:#68304a}
+@media(max-width:420px){header button{padding:8px;font-size:12px}}
+.talk{overflow-wrap:anywhere;position:relative}
+.talk p{margin:6px 0 10px}
+.plan p{font-size:16px;margin:4px 0}
+.plan ol{margin:5px auto 9px;line-height:1.35}
+.talk::after{content:"";position:absolute;bottom:1px;left:6%;height:2px;width:88%;border-radius:3px;background:#ffce70;transform-origin:left;transform:scaleX(var(--played,0));pointer-events:none}
+@media(max-height:750px){.plan{padding:10px 13px}.plan ol{font-size:15px}}
+</style>
+<div id=world><canvas aria-hidden=true></canvas>
+<header><button id=reset>↻ Restart</button><button id=music aria-pressed=false>♫ Music off</button><button id=sound aria-pressed=false>Mute all</button></header>
+<div id=brand><small>✧　దేవుడి దర్శనం　✧</small><h1>Devudi Darshanam</h1></div>
+<main aria-live=polite></main></div>
+<audio loop src="music.wav"></audio>
+<script src="scene.js"></script><script src="actors.js"></script><script src="app.js?v=local1"></script></html>
+
+
